@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV-IA · Générateur de CV assisté par IA</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>CV<span>-IA</span></h1>
+  <div id="topbar"><span id="ai-badge" class="badge"></span><button id="btn-logout" class="ghost hidden">Déconnexion</button></div>
+</header>
+<div id="toast" class="hidden"></div>
+
+<!-- AUTH -->
+<main id="view-auth" class="card narrow hidden">
+  <h2 id="auth-title">Connexion</h2>
+  <form id="auth-form">
+    <label>Email<input type="email" id="a-email" required></label>
+    <label>Mot de passe<input type="password" id="a-pass" minlength="6" required></label>
+    <button type="submit" id="auth-submit">Se connecter</button>
+  </form>
+  <p class="muted"><a href="#" id="auth-switch">Pas de compte ? S'inscrire</a></p>
+</main>
+
+<!-- APP -->
+<main id="view-app" class="hidden">
+  <nav>
+    <button data-tab="m1" class="tab active">① Mon profil</button>
+    <button data-tab="m2" class="tab">② Mon CV</button>
+  </nav>
+
+  <!-- MODULE 1 -->
+  <section id="m1" class="pane">
+    <div class="card">
+      <h2>Informations</h2>
+      <div class="grid">
+        <label>Nom complet<input id="p-full_name"></label>
+        <label>Poste visé<input id="p-headline" placeholder="Ex : Développeur web junior"></label>
+        <label>Téléphone<input id="p-phone"></label>
+        <label>Ville<input id="p-city"></label>
+      </div>
+      <label>Résumé professionnel
+        <textarea id="p-summary" rows="4"></textarea></label>
+      <div class="actions">
+        <select id="tone"><option value="professionnel">Ton professionnel</option>
+          <option value="dynamique">Ton dynamique</option><option value="sobre">Ton sobre</option></select>
+        <button id="btn-ai-summary" class="ai">✨ Générer le résumé avec l'IA</button>
+        <button id="btn-save-profile">Enregistrer</button>
+      </div>
+      <div id="summary-keywords" class="chips"></div>
+    </div>
+
+    <div class="card"><h2>Expériences</h2><div id="list-experiences"></div>
+      <form class="inline" data-section="experiences">
+        <input name="title" placeholder="Poste *" required>
+        <input name="company" placeholder="Entreprise">
+        <input name="company_type" placeholder="Type (ex : e-commerce)">
+        <input name="period" placeholder="Période">
+        <textarea name="description" rows="2" placeholder="Missions (une par ligne)"></textarea>
+        <button>+ Ajouter</button></form></div>
+
+    <div class="card"><h2>Formation</h2><div id="list-education"></div>
+      <form class="inline" data-section="education">
+        <input name="degree" placeholder="Diplôme *" required>
+        <input name="school" placeholder="École">
+        <input name="period" placeholder="Période">
+        <button>+ Ajouter</button></form></div>
+
+    <div class="card"><h2>Compétences</h2><div id="list-skills" class="chips"></div>
+      <form class="inline" data-section="skills">
+        <input name="name" placeholder="Compétence *" required><button>+ Ajouter</button></form></div>
+  </section>
+
+  <!-- MODULE 2 -->
+  <section id="m2" class="pane hidden">
+    <div class="card">
+      <h2>Aperçu et export du CV</h2>
+      <div class="actions">
+        <select id="template"><option value="classic">Modèle classique</option>
+          <option value="modern">Modèle moderne</option></select>
+        <button id="btn-preview">Actualiser l'aperçu</button>
+        <button id="btn-open-cv" class="ghost">Ouvrir / imprimer en PDF</button>
+      </div>
+      <iframe id="cv-frame" title="Aperçu du CV"></iframe>
+    </div>
+
+    <div class="card">
+      <h2>✨ Reformuler une expérience avec l'IA</h2>
+      <div class="actions">
+        <select id="rephrase-select"></select>
+        <button id="btn-ai-rephrase" class="ai">Reformuler</button>
+      </div>
+      <div id="rephrase-result" class="hidden">
+        <ul id="rephrase-list"></ul>
+        <button id="btn-apply-rephrase">Remplacer la description par ces puces</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✨ Adéquation à une offre d'emploi</h2>
+      <textarea id="offer" rows="5" placeholder="Collez ici le texte de l'offre d'emploi…"></textarea>
+      <div class="actions"><button id="btn-ai-match" class="ai">Analyser l'adéquation</button></div>
+      <div id="match-result" class="hidden">
+        <div id="score" class="score"></div>
+        <h3>Points forts</h3><ul id="m-strong"></ul>
+        <h3>Éléments manquants</h3><ul id="m-missing"></ul>
+        <h3>Conseils</h3><ul id="m-tips"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
