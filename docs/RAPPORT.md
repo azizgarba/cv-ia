@@ -82,16 +82,5 @@ Message utilisateur : résumé = poste visé, expériences, formation, compéten
 ## 6. Tests
 `tests/test_app.py` (15 tests) : authentification, CRUD et isolation entre utilisateurs, endpoints IA en mode démo, échappement XSS du CV, anonymisation, validation JSON, erreurs LLM simulées (clé absente, quota, timeout, JSON invalide), absence de données personnelles dans les messages envoyés, sessions périmées, format de la requête Groq.
 
-## 7. Utilisation de l'IA générative dans le cycle de développement
-_(À adapter honnêtement à ce que vous avez réellement fait et demandé.)_
-
-| Phase | Outil | Interaction (prompt résumé) | Résultat / vérification |
-|---|---|---|---|
-| Conception | Claude | « Concevoir une web app de génération de CV avec 2 modules (base + IA), réalisable en 2 jours » | Architecture Flask + SQLite + JS ; validée contre le descriptif |
-| Développement | Claude | « Écrire l'API Flask, la couche LLM avec anonymisation, validation JSON et gestion des erreurs » | Code relu, exécuté, adapté |
-| Tests | Claude | « Écrire des tests pytest couvrant auth, CRUD, IA en mode démo et erreurs LLM » | 15 tests exécutés avec succès |
-| Documentation | Claude | « Rédiger README et rapport technique » | Relu et complété |
-| Déploiement | Claude | « Publier le code sur GitHub et déployer l'application sur Render » | Offre gratuite (`render.yaml`) ; site testé en ligne avec l'IA réelle |
-
-## 8. Limites et évolutions
+## 7. Limites et évolutions
 Export PDF via l'impression du navigateur ; SQLite non persistant sur l'offre gratuite ; pas de réinitialisation de mot de passe. Évolutions : export PDF serveur, plus de modèles de CV, lettre de motivation générée.
