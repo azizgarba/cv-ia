@@ -1,7 +1,7 @@
 # Rapport technique — CV-IA
 
 **Étudiant :** Mohamed Aziz Guerbouj (201JMT2698) · **Module :** AI for Software Engineering (rattrapage 2026-2027)
-**Dépôt Git :** https://github.com/azizgarba/cv-ia · **Démo en ligne :** _(à compléter)_
+**Dépôt Git :** https://github.com/azizgarba/cv-ia · **Démo en ligne :** https://cv-ia-kyx5.onrender.com
 
 ## 1. Présentation
 CV-IA est une application web qui aide un candidat à construire son CV : saisie du profil, génération d'un résumé professionnel par IA, reformulation des expériences et analyse d'adéquation à une offre d'emploi.
@@ -91,7 +91,7 @@ _(À adapter honnêtement à ce que vous avez réellement fait et demandé.)_
 | Développement | Claude | « Écrire l'API Flask, la couche LLM avec anonymisation, validation JSON et gestion des erreurs » | Code relu, exécuté, adapté |
 | Tests | Claude | « Écrire des tests pytest couvrant auth, CRUD, IA en mode démo et erreurs LLM » | 15 tests exécutés avec succès |
 | Documentation | Claude | « Rédiger README et rapport technique » | Relu et complété |
-| Déploiement | _(à compléter)_ | | |
+| Déploiement | Claude | « Publier le code sur GitHub et déployer l'application sur Render » | Offre gratuite (`render.yaml`) ; site testé en ligne avec l'IA réelle |
 
 ## 8. Limites et évolutions
 Export PDF via l'impression du navigateur ; SQLite non persistant sur l'offre gratuite ; pas de réinitialisation de mot de passe. Évolutions : export PDF serveur, plus de modèles de CV, lettre de motivation générée.
