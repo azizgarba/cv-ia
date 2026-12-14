@@ -1,7 +1,7 @@
 # Rapport technique — CV-IA
 
 **Étudiant :** Mohamed Aziz Guerbouj (201JMT2698) · **Module :** AI for Software Engineering (rattrapage 2026-2027)
-**Dépôt Git :** _(à compléter)_ · **Démo en ligne :** _(à compléter)_
+**Dépôt Git :** https://github.com/azizgarba/cv-ia · **Démo en ligne :** _(à compléter)_
 
 ## 1. Présentation
 CV-IA est une application web qui aide un candidat à construire son CV : saisie du profil, génération d'un résumé professionnel par IA, reformulation des expériences et analyse d'adéquation à une offre d'emploi.
